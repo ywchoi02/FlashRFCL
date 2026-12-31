@@ -1,0 +1,61 @@
+##################################################################################
+# FastTD3
+##################################################################################
+
+agent_type: 'fastTD3'
+
+seed: ${seed}
+device_type: 'cuda'
+
+buffer_max_length: 1_000_000
+buffer_min_length: 10_000
+buffer_device_type: 'cuda'
+sample_batch_size: 2048
+
+normalize_reward: true
+normalized_G_max: 5.0
+
+asymmetric_observation: false
+
+learning_rate_init: 3e-4
+learning_rate_peak: 3e-4
+learning_rate_end: 1.5e-4
+learning_rate_warmup_rate: 1e-6
+learning_rate_warmup_step: ${eval:'int(${agent.learning_rate_warmup_rate} *
+  ${num_interaction_steps} * ${updates_per_interaction_step})'}
+learning_rate_decay_rate: 1.0
+learning_rate_decay_step: ${eval:'int(${agent.learning_rate_decay_rate} *
+  ${num_interaction_steps} * ${updates_per_interaction_step})'}
+
+actor_init_scale: 0.015
+actor_hidden_dim: 512
+actor_bc_alpha: 0.0
+actor_std_min: 0.001
+actor_std_max: 0.4
+actor_update_period: 2
+num_envs: ${num_train_envs}  # for actor init
+
+critic_hidden_dim: 1024
+critic_num_atoms: 101
+critic_min_v: ${eval:'-${agent.normalized_G_max}'}
+critic_max_v: ${eval:'${agent.normalized_G_max}'}
+critic_target_update_tau: 0.1
+
+policy_noise: 0.001
+noise_clip: 0.5
+weight_decay: 0.1
+disable_bootstrap: false
+use_cdq: true
+use_layer_norm: true
+use_weight_normalization: false
+
+gamma: ${gamma}
+n_step: ${n_step}
+
+use_compile: true
+compile_mode: 'auto'     # 'max-autotune' if torch>=2.9.0 else 'reduce-overhead'
+use_amp: true
+amp_dtype: 'bf16'
+
+load_optimizer: true
+load_reward_normalizer: true

@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+build/
+dist/
+*.egg-info/
+
+# Environment
+.venv/
+.python-version
+
+# Tool caches
+.cache/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Training outputs and data
+/demos/
+/models/
+/runs/
+/wandb/
+*.log
+tmp/
+
+# Local files
+.nfs*
+.DS_Store

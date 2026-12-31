@@ -1,0 +1,58 @@
+##################################################################################
+# Maniskill
+##################################################################################
+
+env_type: "maniskill"
+env_name: "PickCube-v1"
+output_type: "numpy"
+num_env_steps: ${num_env_steps}
+
+seed: ${seed}
+obs_mode: "state"
+reward_mode: null
+control_mode: null
+sim_backend: "physx_cuda"
+rescale_action: null # env default: true
+max_episode_steps: null
+
+train:
+  env_name: ${env.env_name}
+  num_envs: ${num_train_envs}
+  env_kwargs:
+    obs_mode: ${env.obs_mode}
+    reward_mode: ${env.reward_mode}
+    control_mode: ${env.control_mode}
+    sim_backend: ${env.sim_backend}
+    reconfiguration_freq: 0
+  output_type: ${env.output_type}
+
+eval:
+  env_name: ${env.env_name}
+  num_envs: ${num_eval_envs}
+  env_kwargs:
+    obs_mode: ${env.obs_mode}
+    reward_mode: ${env.reward_mode}
+    control_mode: ${env.control_mode}
+    sim_backend: ${env.sim_backend}
+    reconfiguration_freq: 1
+  output_type: ${env.output_type}
+
+record:
+  env_name: ${env.env_name}
+  num_envs: ${num_record_envs}
+  env_kwargs:
+    obs_mode: ${env.obs_mode}
+    reward_mode: ${env.reward_mode}
+    control_mode: ${env.control_mode}
+    sim_backend: ${env.sim_backend}
+    reconfiguration_freq: 1
+  output_type: ${env.output_type}
+
+callbacks:
+  record_episodes: false
+  save_observations: true  # only used when record_episodes is true
+  record_metrics: ${env.curriculum.record_metrics}
+
+defaults:
+  - _self_
+  - curriculum: none

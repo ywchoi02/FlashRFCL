@@ -1,0 +1,48 @@
+##################################################################################
+# RFCL
+##################################################################################
+
+defaults:
+  - rlpd
+  - _self_
+
+type: "rfcl"
+record_metrics: true
+
+dataset:
+  initial_states:
+    num_samples: 1024
+    use_dss: false
+    num_dss_samples: null
+    num_candidates: 102_400
+    num_quantile_levels: 10
+    sample_decay_factor: 0.75
+
+rfcl:
+  reverse_only: false
+  forward_only: false
+  start_forward_early: true
+  anneal_p_demo: true
+  reset_to_cached_states_only: false
+  verbose: true
+  device_type: "cuda"
+  reverse:
+    start_step_sampler: "geometric"
+    transition_criterion: "weighted_avg"
+    max_start_step_offset: 8
+    reverse_step_size: 4
+    demo_horizon_to_max_steps_ratio: 3.0
+    pass_threshold: 0.75
+  forward:
+    score_fn: "success_once_score"
+    score_transform: "rankmin"
+    score_temperature: 0.1
+    staleness_transform: "rankmin"
+    staleness_temperature: 0.1
+    staleness_weight: 0.3
+    replay_schedule: "midpeak_parabolic"
+    rho: 0
+    nu: 0.5
+    init_seen_only_near_demo: false
+
+train_on_demo_actions: true

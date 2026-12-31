@@ -1,0 +1,16 @@
+##################################################################################
+# RLPD
+##################################################################################
+
+type: "rlpd"
+record_metrics: true
+
+dataset:
+  device_type: 'cuda'
+  demo:
+    seed: ${seed}
+    dataset_path: "demos/PickCube-v1/motionplanning/trajectory.none.pd_ee_delta_pose.physx_cpu.h5"
+    num_demos: -1
+    shuffle: true
+    skip_failed: true
+    sparse_rewards: true  # use success as the demo reward

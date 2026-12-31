@@ -1,0 +1,42 @@
+##################################################################################
+# Configurations
+##################################################################################
+
+defaults:
+- flashSAC_base
+- _self_
+- override agent: flashSAC_demo
+- override env/curriculum: rfcl
+
+##################################################################################
+# Environment
+##################################################################################
+
+num_env_steps: 20_000_768
+num_train_envs: 1024
+num_eval_envs: 50
+num_record_envs: 1
+
+num_eval_episodes: 50
+num_record_episodes: 1
+
+env:
+  reward_mode: sparse
+  control_mode: pd_ee_delta_pose
+  curriculum:
+    dataset:
+      demo:
+        num_demos: 1
+      initial_states:
+        use_dss: true
+    rfcl:
+      verbose: false
+
+##################################################################################
+# Training
+##################################################################################
+
+gamma: 0.99
+n_step: 3
+updates_per_interaction_step: 8
+logging_per_interaction_step: 100

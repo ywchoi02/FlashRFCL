@@ -1,0 +1,50 @@
+##################################################################################
+# Mujoco Playground
+##################################################################################
+
+env_type: 'mujoco_playground'
+env_name: 'T1JoystickRoughTerrain'
+output_type: "numpy"
+num_env_steps: ${num_env_steps}
+
+seed: ${seed}
+max_episode_steps: 1000
+use_domain_randomization: false
+use_push_randomization: false
+rescale_action: null
+
+train:
+  seed: ${env.seed}
+  env_name: ${env.env_name}
+  num_envs: ${num_train_envs}
+  max_episode_steps: ${env.max_episode_steps}
+  use_domain_randomization: ${env.use_domain_randomization}
+  use_push_randomization: ${env.use_push_randomization}
+  output_type: ${env.output_type}
+
+eval:
+  seed: ${env.seed}
+  env_name: ${env.env_name}
+  num_envs: ${num_eval_envs}
+  max_episode_steps: ${env.max_episode_steps}
+  use_domain_randomization: false
+  use_push_randomization: false
+  output_type: ${env.output_type}
+
+record:
+  seed: ${env.seed}
+  env_name: ${env.env_name}
+  num_envs: ${num_record_envs}
+  max_episode_steps: ${env.max_episode_steps}
+  use_domain_randomization: false
+  use_push_randomization: false
+  output_type: ${env.output_type}
+
+callbacks:
+  record_episodes: false
+  save_observations: true  # only used when record_episodes is true
+  record_metrics: ${env.curriculum.record_metrics}
+
+defaults:
+  - _self_
+  - curriculum: none

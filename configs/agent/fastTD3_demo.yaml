@@ -1,0 +1,17 @@
+##################################################################################
+# FastTD3 (sparse rewards with demonstrations)
+##################################################################################
+
+defaults:
+  - fastTD3
+  - _self_
+
+buffer_max_length: 5_000_000
+buffer_min_length: 100_000
+normalize_reward: false
+learning_rate_end: 3e-4
+learning_rate_warmup_step: 0
+critic_min_v: 0.0
+critic_max_v: 1.0
+compile_mode: 'reduce-overhead'
+load_reward_normalizer: false
